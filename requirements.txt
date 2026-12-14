@@ -35,6 +35,11 @@ blis==0.7.11
 # absorbed, so every request fell back to the regex-only detector with no
 # visible error until logging was added there specifically to catch it.
 numpy<2.0.0
+# pyarrow (pulled in by streamlit for st.dataframe) is imported lazily, so a
+# pyarrow wheel that doesn't match numpy<2 only crashes at the first
+# st.dataframe call ("ImportError ... pyarrow/lib.pyx"). Pin to a release
+# known to work with NumPy 1.x.
+pyarrow==17.0.0
 fastapi>=0.110.0
 uvicorn[standard]>=0.29.0
 pydantic>=2.6.0
